@@ -10,3 +10,29 @@ jobs:
       - run: pip install -r requirements.txt
       - run: PYTHONPATH=src python -m unittest discover -s tests -v
       - run: PYTHONPATH=src python -m inno_medical_bedflow validate --no-write
+      - name: Validate Utah workbook ingestion
+        run: |
+          PYTHONPATH=src python -m inno_medical_bedflow prepare-utah --out /tmp/utah_adt_ci
+          test -s /tmp/utah_adt_ci/room_intervals.csv
+          test -s /tmp/utah_adt_ci/ingestion_report.json
+          test -s /tmp/utah_adt_ci/daily_occupancy_metrics.csv
+      - name: Verify Utah model output under a custom artifact root
+        env:
+          BESTFLOW_ARTIFACT_ROOT: ${{ runner.temp }}/bestflow
+          PYTHONPATH: src
+        run: |
+          python -m inno_medical_bedflow prepare-utah
+          python scripts/train_utah_occupancy.py
+          test -s "$BESTFLOW_ARTIFACT_ROOT/utah_adt/trained_model.json"
+      - name: Replay synthetic ward and verify all forecast horizons
+        run: |
+          PYTHONPATH=src python -m inno_medical_bedflow.ward_replay --demo "$RUNNER_TEMP/ward" --first-origin 220 > replay.json
+          python -c "import json; r=json.load(open('replay.json')); assert [x['lead_days'] for x in r['by_horizon']] == list(range(1,8)); assert all(x['n']==173 for x in r['by_horizon'])"
+      - name: Verify the bundled RKI model through the API
+        env:
+          BESTFLOW_ARTIFACT_ROOT: ${{ runner.temp }}/icu-models
+          BESTFLOW_RUN_RESEARCH: "1"
+          PYTHONPATH: src:tests
+        run: |
+          python -m bestflow.prepare_icu
+          python -m unittest test_bestflow_api.BestFlowApiTests.test_icu_capacity_research_metrics_endpoint
