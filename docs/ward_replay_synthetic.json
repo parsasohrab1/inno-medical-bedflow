@@ -1,0 +1,94 @@
+{
+  "first_origin": 220,
+  "last_origin": 392,
+  "days": 400,
+  "origins_scored": 173,
+  "origins_unavailable": 0,
+  "alert_fraction_at_origin": 0.9,
+  "event_fraction_at_target": 0.95,
+  "by_horizon": [
+    {
+      "lead_days": 1,
+      "n": 173,
+      "mae": 1.6704429787627575,
+      "persistence_mae": 1.739884393063584,
+      "true_positive": 81,
+      "false_positive": 20,
+      "false_negative": 11,
+      "recall": 0.8804347826086957,
+      "precision": 0.801980198019802
+    },
+    {
+      "lead_days": 2,
+      "n": 173,
+      "mae": 2.2136018184589785,
+      "persistence_mae": 2.346820809248555,
+      "true_positive": 71,
+      "false_positive": 24,
+      "false_negative": 22,
+      "recall": 0.7634408602150538,
+      "precision": 0.7473684210526316
+    },
+    {
+      "lead_days": 3,
+      "n": 173,
+      "mae": 2.5106425812093836,
+      "persistence_mae": 2.907514450867052,
+      "true_positive": 65,
+      "false_positive": 25,
+      "false_negative": 29,
+      "recall": 0.6914893617021277,
+      "precision": 0.7222222222222222
+    },
+    {
+      "lead_days": 4,
+      "n": 173,
+      "mae": 2.753846902167542,
+      "persistence_mae": 3.260115606936416,
+      "true_positive": 63,
+      "false_positive": 33,
+      "false_negative": 31,
+      "recall": 0.6702127659574468,
+      "precision": 0.65625
+    },
+    {
+      "lead_days": 5,
+      "n": 173,
+      "mae": 2.911919378668694,
+      "persistence_mae": 3.5838150289017343,
+      "true_positive": 52,
+      "false_positive": 32,
+      "false_negative": 42,
+      "recall": 0.5531914893617021,
+      "precision": 0.6190476190476191
+    },
+    {
+      "lead_days": 6,
+      "n": 173,
+      "mae": 2.922932648938606,
+      "persistence_mae": 3.7283236994219653,
+      "true_positive": 52,
+      "false_positive": 34,
+      "false_negative": 43,
+      "recall": 0.5473684210526316,
+      "precision": 0.6046511627906976
+    },
+    {
+      "lead_days": 7,
+      "n": 173,
+      "mae": 2.9316758552232853,
+      "persistence_mae": 3.6358381502890174,
+      "true_positive": 51,
+      "false_positive": 34,
+      "false_negative": 45,
+      "recall": 0.53125,
+      "precision": 0.6
+    }
+  ],
+  "trl_assessment": "requires external review",
+  "source": "synthetic seed 0",
+  "code_sha256": {
+    "ward_replay.py": "b99376c1faa055ec566ce274a92b1e2246f3cf8ec076bc9e59419b4f3083a31e",
+    "core.py": "4802e76e4f903bd3a8443b022e0c6ab16c045ade8277fd5e8bdb3b08909e1c24"
+  }
+}

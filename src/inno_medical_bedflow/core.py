@@ -35,6 +35,8 @@ def census(pts, ward, day):
 
 def survival(pts, ward, upto):
     los = np.array([p["los"] for p in pts if p["ward"] == ward and p["discharge"] <= upto])
+    if not los.size:
+        raise ValueError("At least one completed stay is required for this ward")
     mx = int(los.max()) + 30
     return np.array([(los > k).mean() for k in range(mx)])
 
@@ -59,8 +61,9 @@ def forecast_census(pts, ward, T, horizon=7):
 
 
 def discharge_candidates(pts, ward, T, p75=None):
-    S = survival(pts, ward, T)
     los = np.array([p["los"] for p in pts if p["ward"] == ward and p["discharge"] <= T])
+    if not los.size and p75 is None:
+        return []
     thr = p75 if p75 is not None else float(np.percentile(los, 60))
     return [p for p in pts if p["ward"] == ward and p["admit"] <= T < p["discharge"] and (T - p["admit"] + 1) >= thr and p["ready_from"] is not None and p["ready_from"] <= T]
 

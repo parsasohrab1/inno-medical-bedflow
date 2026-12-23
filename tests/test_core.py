@@ -29,3 +29,9 @@ class TestBedflow(unittest.TestCase):
     def test_candidates_are_inpatients_and_ready(self):
         for p in core.discharge_candidates(self.pts, "icu", 300):
             self.assertTrue(p["admit"] <= 300 < p["discharge"] and p["ready_from"] <= 300)
+
+    def test_no_completed_stays(self):
+        for rows in ([], [{"ward": "icu", "admit": 1, "discharge": 5}]):
+            with self.assertRaisesRegex(ValueError, "completed stay"):
+                core.forecast_census(rows, "icu", 2)
+            self.assertEqual(core.discharge_candidates(rows, "icu", 2), [])

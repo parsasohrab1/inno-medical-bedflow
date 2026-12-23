@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233f"><title>BestFlow | Hospital Operations</title>
+<style>
+:root{--ink:#172b46;--muted:#718096;--line:#e4eaf1;--bg:#f4f7fb;--blue:#2864dc;--teal:#159b8a;--amber:#d58b25;--red:#cf5a61;--nav:#10233f;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.shell{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}.side{background:var(--nav);color:#eaf1fb;padding:25px 16px;position:sticky;top:0;height:100vh}.brand{font-weight:850;font-size:21px;letter-spacing:1.6px;padding:0 12px}.brand span{color:#65d4c3}.tagline{font-size:11px;color:#a8bad1;padding:2px 12px 26px}.navlabel{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#7f96b3;padding:12px}.nav a{display:flex;gap:12px;align-items:center;color:#c5d3e5;text-decoration:none;padding:10px 12px;border-radius:9px;margin:2px 0;font-size:13px}.nav a:hover,.nav a.active{background:#203b60;color:#fff}.nav .ico{width:20px;text-align:center}.sidefoot{position:absolute;bottom:20px;left:25px;right:20px;color:#8fa4bf;font-size:11px}
+main{min-width:0}.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 30px;display:flex;justify-content:space-between;align-items:center;gap:14px;position:sticky;top:0;z-index:5}.crumb{font-size:12px;color:var(--muted)}.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{font-size:11px;border:1px solid var(--line);padding:6px 10px;border-radius:30px;color:#53657c;background:#fff}.pill.dot:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d39a38;margin-right:7px}.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:white}.btn.secondary{background:#eaf0f8;color:#28415f}.btn:disabled{opacity:.55;cursor:wait}.content{max-width:1500px;margin:auto;padding:28px 30px 60px}.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--blue);font-weight:800;text-transform:uppercase}.pagehead h1{font-size:27px;line-height:1.2;margin:5px 0}.sub{color:var(--muted);font-size:13px}.section{scroll-margin-top:90px;margin:28px 0}.sectionhead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:13px;gap:12px}.sectionhead h2{font-size:18px;margin:0}.sectionhead p{font-size:12px;color:var(--muted);margin:3px 0 0}.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0;box-shadow:0 4px 16px rgba(18,39,67,.035)}.kpi-label{font-size:11px;color:var(--muted);font-weight:650}.kpi-value{font-size:28px;font-weight:800;letter-spacing:-.7px;margin:5px 0 1px}.kpi-foot{font-size:11px;color:var(--muted)}.kpi-accent{height:3px;width:28px;border-radius:4px;background:var(--blue);margin-bottom:13px}.cardtitle{font-weight:750;font-size:14px;margin:0 0 3px}.cardhint{color:var(--muted);font-size:11px;margin-bottom:14px}.status{font-size:11px;color:var(--muted)}.status.ok{color:#16846f}.status.err{color:#b3444d}.chart{width:100%;min-height:180px}.bars{display:flex;align-items:flex-end;gap:5px;height:155px;padding:8px 2px 0;border-bottom:1px solid var(--line)}.barcol{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:5px}.barfill{width:70%;min-width:5px;border-radius:5px 5px 0 0;background:#5b8ce6;min-height:2px}.barfill.teal{background:#36ad9d}.barfill.amber{background:#e1ad5d}.barlabel{font-size:9px;color:var(--muted);white-space:nowrap}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:12px}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.splitmetric{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eef2f6;gap:10px}.splitmetric:last-child{border:0}.splitmetric span{color:var(--muted);font-size:12px}.splitmetric strong{font-size:13px}.hbar{display:grid;grid-template-columns:100px minmax(40px,1fr) 52px;gap:9px;align-items:center;margin:12px 0;font-size:11px}.track{height:9px;border-radius:8px;background:#edf1f6;overflow:hidden}.fill{height:100%;border-radius:8px;background:#4d80df}.fill.good{background:#26a28f}.fill.warn{background:#dca44b}.fill.bad{background:#cf6670}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:11px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #edf1f5;white-space:nowrap}th{color:var(--muted);font-weight:650}.badge{display:inline-block;border-radius:20px;padding:3px 8px;font-size:10px;background:#e8f5f2;color:#167e6d}.badge.warn{background:#fff3df;color:#956117}.notice{padding:13px 15px;border-radius:9px;background:#fff7e8;border:1px solid #f1dfbd;color:#70572b;font-size:11px;line-height:1.6}.empty{color:var(--muted);font-size:12px;padding:20px 0;text-align:center}.forecastrow{display:grid;grid-template-columns:75px 1fr 40px;gap:8px;align-items:center;margin:8px 0;font-size:11px}.foot{color:#8391a4;font-size:10px;margin-top:28px;padding-top:15px;border-top:1px solid var(--line)}.mobilemenu{display:none}
+@media(max-width:1050px){.shell{grid-template-columns:205px minmax(0,1fr)}.content{padding:24px 20px}.kpis{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.shell{display:block}.side{position:relative;height:auto;padding:14px 16px}.brand{display:inline-block}.tagline{display:none}.nav{display:flex;overflow:auto;gap:4px;margin-top:12px}.navlabel,.sidefoot{display:none}.nav a{white-space:nowrap;padding:8px 10px}.topbar{position:relative;padding:12px 16px}.content{padding:20px 14px}.pagehead{display:block}.pagehead .btn{margin-top:12px}.two,.three{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-value{font-size:23px}.hbar{grid-template-columns:78px minmax(30px,1fr) 45px}}
+</style></head>
+<body>
+<div class="shell">
+<aside class="side"><div class="brand">BEST<span>FLOW</span></div><div class="tagline">HOSPITAL OPERATIONS INTELLIGENCE</div>
+<div class="navlabel">Workspace</div><nav class="nav">
+<a class="active" href="#overview"><span class="ico">◫</span>Overview</a><a href="#emergency"><span class="ico">＋</span>Emergency</a><a href="#patient"><span class="ico">⇄</span>Patient flow</a><a href="#workforce"><span class="ico">♙</span>Workforce</a><a href="#forecasts"><span class="ico">⌁</span>Forecasts</a><a href="#icu"><span class="ico">ICU</span>ICU capacity</a><a href="#nybeds">NY bed forecasts</a><a href="#realdata"><span class="ico">▥</span>Real-data study</a><a href="#quality"><span class="ico">◈</span>Data & quality</a>
+</nav><div class="sidefoot">BESTFLOW • PROTOTYPE<br>Operational analytics only</div></aside>
+<main><header class="topbar"><div><strong>Hospital command centre</strong><div class="crumb">Operations / Overview</div></div><div class="topright"><span class="pill dot" id="apiState">API checking</span><span class="pill" id="demoFlag">Synthetic demo data</span><span class="pill" id="clock">--</span><button class="btn" id="loadDemo">Load demo data</button><button class="btn secondary" id="refresh">Refresh</button></div></header>
+<div class="content">
+<div class="pagehead"><div><div class="eyebrow">Operational intelligence platform</div><h1>Hospital operations overview</h1><div class="sub">A unified view of emergency throughput, patient movement, workforce coverage and short-term demand.</div></div><div class="status" id="lastRun">No data loaded yet</div></div>
+
+<section class="section" id="overview"><div class="sectionhead"><div><h2>Executive overview</h2><p>Cross-module indicators calculated from the latest submitted dataset.</p></div><span class="badge" id="overallState">Awaiting data</span></div>
+<div class="grid kpis">
+<div class="card"><div class="kpi-accent"></div><div class="kpi-label">Emergency visits</div><div class="kpi-value" id="kVisits">—</div><div class="kpi-foot">Visits in submitted batch</div></div>
+<div class="card"><div class="kpi-accent" style="background:var(--teal)"></div><div class="kpi-label">Patient movement events</div><div class="kpi-value" id="kEvents">—</div><div class="kpi-foot">Admissions, transfers and discharges</div></div>
+<div class="card"><div class="kpi-accent" style="background:var(--amber)"></div><div class="kpi-label">Workforce coverage</div><div class="kpi-value" id="kCoverage">—</div><div class="kpi-foot">Time-weighted assigned / required staff hours</div></div>
+<div class="card"><div class="kpi-accent" style="background:#8c76c8"></div><div class="kpi-label">Forecast horizon</div><div class="kpi-value" id="kHorizon">—</div><div class="kpi-foot">Hourly operational demand forecast</div></div>
+</div></section>
+
+<section class="section" id="emergency"><div class="sectionhead"><div><h2>01 / Emergency operations</h2><p>ED arrivals, assessment throughput and completed length of stay.</p></div><span class="status" id="emStatus">Not loaded</span></div>
+<div class="grid two"><div class="card"><div class="cardtitle">Emergency performance</div><div class="cardhint">Descriptive measures from visit timestamps</div>
+<div class="grid two"><div><div class="kpi-label">Total visits</div><div class="kpi-value" id="edVisits">—</div></div><div><div class="kpi-label">Open at cutoff</div><div class="kpi-value" id="edOpen">—</div></div><div><div class="kpi-label">Mean assessment wait</div><div class="kpi-value" id="edWait">—</div><div class="kpi-foot">Minutes</div></div><div><div class="kpi-label">Mean completed stay</div><div class="kpi-value" id="edLos">—</div><div class="kpi-foot">Minutes</div></div></div>
+<div class="splitmetric"><span>Assessed visits</span><strong id="edAssessed">—</strong></div><div class="splitmetric"><span>Completed visits</span><strong id="edCompleted">—</strong></div></div>
+<div class="card"><div class="cardtitle">Arrivals by hour</div><div class="cardhint">Hour-of-day distribution in the submitted visit batch</div><div id="edChart" class="chart"><div class="empty">Load data to display arrivals.</div></div></div></div></section>
+
+<section class="section" id="patient"><div class="sectionhead"><div><h2>02 / Patient flow</h2><p>Movement events and location-level activity. Not a live census or bed-availability measure.</p></div><span class="status" id="pfStatus">Not loaded</span></div>
+<div class="grid two"><div class="card"><div class="cardtitle">Movement event mix</div><div class="cardhint">Count of recorded events by operational type</div><div id="pfMix"><div class="empty">Load data to display patient movement.</div></div></div>
+<div class="card"><div class="cardtitle">Events by hour</div><div class="cardhint">Event timestamps grouped by hour of day</div><div id="pfHours" class="chart"><div class="empty">Load data to display event activity.</div></div></div></div>
+<div class="card" style="margin-top:14px"><div class="cardtitle">Activity by type and location</div><div class="cardhint">Destination location for transfers/admissions; source location for discharges when provided.</div><div id="pfLocations"><div class="empty">No location activity yet.</div></div></div></section>
+
+<section class="section" id="workforce"><div class="sectionhead"><div><h2>03 / Workforce coverage</h2><p>Time-weighted aggregate shift coverage by role; no employee-level roster or staffing advice.</p></div><span class="status" id="wfStatus">Not loaded</span></div>
+<div class="grid two"><div class="card"><div class="cardtitle">Overall coverage</div><div class="cardhint">Assigned staff-hours compared with required staff-hours</div><div class="kpi-value" id="wfOverall">—</div><div class="splitmetric"><span>Required staff-hours</span><strong id="wfRequired">—</strong></div><div class="splitmetric"><span>Assigned staff-hours</span><strong id="wfAssigned">—</strong></div><div class="splitmetric"><span>Understaffed shifts</span><strong id="wfUnder">—</strong></div><div class="splitmetric"><span>Understaffed role intervals</span><strong id="wfIntervals">—</strong></div></div>
+<div class="card"><div class="cardtitle">Coverage by role</div><div class="cardhint">Role-level percentage, weighted by required staff-hours</div><div id="wfRoles"><div class="empty">Load data to display role coverage.</div></div></div></div><div class="card" style="margin-top:14px"><div class="cardtitle">MatchRN real-world workforce research</div><div class="cardhint">2018 survey study across Swiss acute-care hospitals; separate from synthetic operational demo data.</div><div id="wfResearchState" class="empty">Loading research evaluation…</div><div class="grid two" id="wfResearchMetrics" style="margin-top:10px"></div><p class="sub" id="wfResearchNote">Research baseline only; not a live roster, staffing recommendation or safety threshold.</p><p class="sub"><a href="https://doi.org/10.5281/zenodo.15248072" target="_blank" rel="noopener">Dataset source on Zenodo</a> · <a href="https://github.com/SoniaK-Lab/inno-medical-bedflow/blob/Sonia-Kazemi/docs/MATCHRN_WORKFORCE_EXPERIMENT.md" target="_blank" rel="noopener">Methods and limitations</a></p></div></section>
+
+<section class="section" id="forecasts"><div class="sectionhead"><div><h2>04 / Predictive operations</h2><p>Next 24 hourly buckets, selected baseline and rolling-origin error information.</p></div><span class="status" id="fcStatus">Not loaded</span></div>
+<div class="grid two"><div class="card"><div class="cardtitle">Patient movement forecast</div><div class="cardhint">Total hourly admissions, transfers and discharges</div><div id="pfForecast"><div class="empty">Load demo data to run forecast.</div></div><div id="pfModel" class="legend"></div></div>
+<div class="card"><div class="cardtitle">Workforce demand forecast</div><div class="cardhint">Aggregate required headcount by hour and role</div><div id="wfForecast"><div class="empty">Load demo data to run forecast.</div></div><div id="wfModel" class="legend"></div></div></div>
+<div class="notice" style="margin-top:14px">Forecasts are prototype estimates from simple baselines. The displayed 90% empirical error band is based on pooled one-step rolling-origin errors; it is not a calibrated multi-step prediction interval, not a guarantee of coverage and not a safe-staffing recommendation.</div></section>
+
+<section class="section" id="icu"><div class="sectionhead"><div><h2>05 / ICU Capacity Intelligence</h2><p>RKI/DIVI Germany-wide adult ICU capacity research baseline; retrospective data through 4 April 2023.</p></div><span class="badge">Real aggregate source data</span></div><div class="grid kpis" id="icuKpis"><div class="card"><div class="empty">Loading ICU research metrics…</div></div></div><div class="grid two" style="margin-top:14px"><div class="card"><div class="cardtitle">Historical 7-day occupied-bed forecast (cutoff 2023-04-04)</div><div id="icuOccupied" class="tablewrap"></div></div><div class="card"><div class="cardtitle">Historical 7-day free-bed forecast (cutoff 2023-04-04)</div><div id="icuFree" class="tablewrap"></div></div></div><div class="notice" id="icuNote" style="margin-top:14px">Retrospective national aggregate baseline; not live hospital capacity or a staffing recommendation.</div></section>
+
+<section class="section" id="nybeds">
+<div class="sectionhead"><div><h2>New York hospital bed forecasts</h2><p>Models selected on 2022 validation data and evaluated on the 2025 archive.</p></div></div>
+<div class="card"><div class="cardtitle">Held-out temporal evaluation (2025)</div><div class="tablewrap" id="nyMetrics">Loading…</div></div>
+<div class="card" style="margin-top:14px"><div class="cardtitle">Historical forecast explorer</div>
+<p class="notice">Archive only. Forecasts are generated using data available at the selected historical date. Do not use for current staffing or patient care.</p>
+<form id="nyForm" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+<label>Facility PFI <input id="nyFacility" value="000583" pattern="[0-9]{6}" required style="width:100px"></label>
+<label>Unit <select id="nyUnit"><option value="icu">ICU</option><option value="acute">Acute care</option></select></label>
+<label>Historical date <input id="nyDate" type="date" min="2025-01-02" max="2025-10-06" value="2025-10-06" required></label>
+<button class="btn" type="submit">Run forecast</button></form>
+<p id="nyStatus" role="status"></p><div id="nyForecast" class="tablewrap"></div></div>
+</section>
+<section class="section" id="realdata"><div class="sectionhead"><div><h2>06 / Real-data occupancy study</h2><p>Retrospective external-data experiment using the University of Utah ADT room-occupancy workbook (2018 study period; dates redacted).</p></div><span class="badge">Real, de-identified source data</span></div>
+<div class="grid kpis">
+<div class="card"><div class="kpi-accent"></div><div class="kpi-label">Observed study days</div><div class="kpi-value">56</div><div class="kpi-foot">StudyDay 1–56; not calendar dates</div></div>
+<div class="card"><div class="kpi-accent" style="background:var(--teal)"></div><div class="kpi-label">Room aliases</div><div class="kpi-value">20</div><div class="kpi-foot">No ward mapping supplied</div></div>
+<div class="card"><div class="kpi-accent" style="background:var(--amber)"></div><div class="kpi-label">Valid occupancy intervals</div><div class="kpi-value">1,231</div><div class="kpi-foot">After empty-room exclusions</div></div>
+<div class="card"><div class="kpi-accent" style="background:#8c76c8"></div><div class="kpi-label">Invalid intervals</div><div class="kpi-value">0</div><div class="kpi-foot">1,120 source rows reviewed</div></div>
+</div>
+<div class="grid two" style="margin-top:14px">
+<div class="card"><div class="cardtitle">Rolling-origin model comparison</div><div class="cardhint">28 initial training days · 7-day horizon · 4 chronological origins · MAE in rooms</div>
+<div class="tablewrap"><table><thead><tr><th>Target</th><th>Strategy</th><th>MAE</th><th>RMSE</th></tr></thead><tbody>
+<tr><td>Mean concurrent rooms</td><td>SES (selected)</td><td><strong>0.925</strong></td><td>1.108</td></tr>
+<tr><td>Mean concurrent rooms</td><td>Persistence</td><td>0.978</td><td>1.193</td></tr>
+<tr><td>Mean concurrent rooms</td><td>Trailing mean 7</td><td>1.574</td><td>1.818</td></tr>
+<tr><td>Mean concurrent rooms</td><td>Lag 7</td><td>1.540</td><td>2.048</td></tr>
+<tr><td>Peak concurrent rooms</td><td>Persistence (selected)</td><td><strong>1.036</strong></td><td>1.402</td></tr>
+<tr><td>Peak concurrent rooms</td><td>SES</td><td>1.141</td><td>1.431</td></tr>
+<tr><td>Peak concurrent rooms</td><td>Trailing mean 7</td><td>1.617</td><td>1.899</td></tr>
+<tr><td>Peak concurrent rooms</td><td>Lag 7</td><td>1.821</td><td>2.244</td></tr>
+</tbody></table></div></div>
+<div class="card"><div class="cardtitle">Final 7-study-day fitted forecasts</div><div class="cardhint">Fit on all 56 observed days after chronological model comparison</div>
+<div class="splitmetric"><span>Mean concurrent occupied rooms · SES α=0.9</span><strong>18.254 rooms/day</strong></div>
+<div class="splitmetric"><span>Peak concurrent occupied rooms · persistence</span><strong>19 rooms/day</strong></div>
+<div class="splitmetric"><span>Validation MAE · mean / peak</span><strong>0.925 / 1.036 rooms</strong></div>
+<div class="notice" style="margin-top:14px">This is a historical room-occupancy experiment, not the live ED / workforce demo. It does not contain complete patient-level admissions, transfers or discharges, ward labels, staffed-bed capacity or verified weekdays. No occupancy percentage can be calculated.</div>
+</div></div>
+<div class="card" style="margin-top:14px"><div class="cardtitle">Source and reproducibility</div><div class="cardhint">University of Utah · The Hive research data repository · Creators: Candace Haroldsen, Michael Rubin and Molly Leecaster</div>
+<p class="sub">Dataset: <a href="https://hive.utah.edu/records/en89r-kqb67" target="_blank" rel="noopener">Official dataset record and download</a> · DOI: <a href="https://doi.org/10.7278/S50d-6wz0-jk8j" target="_blank" rel="noopener">10.7278/S50d-6wz0-jk8j</a> · License: CC BY-NC; attribution required, non-commercial reuse only.</p>
+<p class="sub">Reproduce locally with <code>python -m inno_medical_bedflow prepare-utah</code>, then <code>python scripts/train_utah_occupancy.py</code>. Full methods and limits: <a href="https://github.com/SoniaK-Lab/inno-medical-bedflow/blob/Sonia-Kazemi/docs/UTAH_REAL_DATA_EXPERIMENT.md" target="_blank" rel="noopener">real-data experiment report</a>.</p></div></section>
+
+<section class="section" id="quality"><div class="sectionhead"><div><h2>07 / Data quality & provenance</h2><p>Source, status and limitations for each calculated module.</p></div></div>
+<div class="card"><div class="tablewrap"><table><thead><tr><th>Module</th><th>API endpoint</th><th>Result type</th><th>Quality</th><th>Data as of</th></tr></thead><tbody id="provenance"><tr><td colspan="5" class="empty">No module results yet.</td></tr></tbody></table></div><div id="limitations" class="notice" style="margin-top:14px">Load data to inspect module limitations.</div></div></section>
+<div class="notice">Privacy & safety: the demo uses generated synthetic records and pseudonymous references. Do not enter names, medical record numbers, clinical notes or direct identifiers. Emergency and patient-flow metrics are descriptive only. Workforce coverage does not validate competencies, fatigue, labor rules or safe staffing ratios. This prototype has no authentication and is not production-secured.</div>
+<div class="foot">BESTFLOW • Prototype build • Synthetic demo modules + separate real-data occupancy study • Not for clinical decision-making</div>
+</div></main></div>
+<script>
+const $=id=>document.getElementById(id);
+const endpoints={
+ emergency:"/api/v1/emergency/summary",
+ patient:"/api/v1/patient-flow/summary",
+ workforce:"/api/v1/workforce/coverage",
+ patientForecast:"/api/v1/patient-flow/forecast",
+ workforceForecast:"/api/v1/workforce/forecast"
+};
+let results={};
+const num=v=>v===null||v===undefined?"—":Number(v).toLocaleString(undefined,{maximumFractionDigits:1});
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const pct=v=>v===null||v===undefined?"—":Number(v).toFixed(1)+"%";
+const stamp=d=>d.toISOString();
+const ago=m=>new Date(Date.now()-m*60000);
+function setStatus(id,msg,kind){const el=$(id);el.textContent=msg;el.className="status "+(kind||"")}
+function chartBars(target,entries,color){
+ if(!entries||!entries.length){$(target).innerHTML='<div class="empty">No chart data available.</div>';return}
+ const max=Math.max(1,...entries.map(x=>Number(x[1])||0));
+ $(target).innerHTML='<div class="bars">'+entries.map(x=>'<div class="barcol" title="'+String(x[0])+': '+num(x[1])+'"><div class="barfill '+(color||'')+'" style="height:'+Math.max(2,(Number(x[1])||0)/max*100)+'%"></div><div class="barlabel">'+String(x[0])+'</div></div>').join("")+'</div>';
+}
+function hbarRows(target,obj,valueKey,labelSuffix){
+ const entries=Object.entries(obj||{});
+ if(!entries.length){$(target).innerHTML='<div class="empty">No records available.</div>';return}
+ $(target).innerHTML=entries.map(([name,v])=>{
+ const value=typeof v==="object"?(v[valueKey]??0):v;
+ const width=Math.max(0,Math.min(100,Number(value)||0));
+ const cls=width>=95?"good":width>=80?"warn":"bad";
+ return '<div class="hbar"><span>'+esc(name)+'</span><div class="track"><div class="fill '+cls+'" style="width:'+width+'%"></div></div><strong>'+num(value)+(labelSuffix||"")+'</strong></div>';
+ }).join("");
+}
+async function post(path,body){
+ const res=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ let data;try{data=await res.json()}catch(e){throw Error("Invalid API response")}
+ if(!res.ok)throw Error(data.message||data.error||("HTTP "+res.status));
+ return data;
+}
+function makeDemo(){
+ const now=new Date(), asOf=stamp(now);
+ const visits=[];
+ for(let i=0;i<24;i++){
+ const arrival=ago(24*60-i*47);
+ const assessed=i%6===0?null:new Date(arrival.getTime()+(12+(i*7)%34)*60000);
+ const departed=(i%4===0)?new Date(arrival.getTime()+(95+(i*13)%170)*60000):null;
+ visits.push({visit_id:"demo-ed-"+String(i+1).padStart(3,"0"),arrived_at:stamp(arrival),assessment_started_at:assessed?stamp(assessed):null,departed_at:departed?stamp(departed):null});
+ }
+ const events=[],locations=["Emergency","Ward A","Ward B","ICU","Imaging","Surgery"];
+ for(let i=0;i<60;i++){
+ const patient="demo-p-"+String(Math.floor(i/3)+1).padStart(3,"0");
+ const type=["admission","transfer","discharge"][i%3];
+ const dt=new Date(now.getTime()-(60-i)*19*60000);
+ events.push({event_id:"demo-ev-"+i,patient_ref:patient,event_type:type,occurred_at:stamp(dt),source_location:locations[i%locations.length],destination_location:type==="discharge"?null:locations[(i+1)%locations.length]});
+ }
+ const assignments=[],roles=["nurse","doctor","support"];
+ for(let i=0;i<12;i++){
+ const role=roles[i%3],start=new Date(now.getTime()-(i%4)*2*3600000-6*3600000);
+ const req=role==="nurse"?6:role==="doctor"?2:3;
+ const assigned=req-(i%5===0?1:0);
+ assignments.push({assignment_id:"demo-shift-"+i,role,starts_at:stamp(start),ends_at:stamp(new Date(start.getTime()+8*3600000)),required_headcount:req,assigned_headcount:assigned});
+ }
+ const first=new Date(now.getTime()-335*3600000),historyPF=[],historyWF=[];
+ const base={admission:3,transfer:5,discharge:2};
+ for(let i=0;i<336;i++){
+ const t=new Date(first.getTime()+i*3600000),hour=t.getUTCHours(),weekday=t.getUTCDay();
+ for(const type of ["admission","transfer","discharge"]){
+ const wave=Math.max(0,Math.sin((hour-6)*Math.PI/12));
+ const count=Math.max(0,Math.round(base[type]+wave*(type==="admission"?5:3)+(weekday===0||weekday===6?-1:1)+Math.sin(i/17)*1.5));
+ historyPF.push({timestamp:stamp(t),event_type:type,count});
+ }
+ for(const role of roles){
+ const baseNeed=role==="nurse"?7:role==="doctor"?3:4;
+ const wave=Math.max(0,Math.sin((hour-7)*Math.PI/12));
+ const required=Math.max(0,Math.round(baseNeed+wave*(role==="nurse"?3:1)+(weekday===0||weekday===6?-1:0)+Math.sin(i/21)));
+ historyWF.push({timestamp:stamp(t),role,required_headcount:required});
+ }
+ }
+ const forecastAsOf=stamp(new Date(first.getTime()+335*3600000));
+ return {
+ emergency:{as_of:asOf,visits:visits},
+ patient:{as_of:asOf,events:events},
+ workforce:{as_of:asOf,assignments:assignments},
+ patientForecast:{as_of:forecastAsOf,horizon_hours:24,history:historyPF},
+ workforceForecast:{as_of:forecastAsOf,horizon_hours:24,history:historyWF}
+ };
+}
+function renderEmergency(r){
+ const p=r.payload||{};
+ $("edVisits").textContent=num(p.visit_count);$("edOpen").textContent=num(p.waiting_count_as_of);
+ $("edWait").textContent=num(p.mean_wait_to_assessment_minutes);$("edLos").textContent=num(p.mean_completed_length_of_stay_minutes);
+ $("edAssessed").textContent=num(p.assessed_count);$("edCompleted").textContent=num(p.completed_count);
+ chartBars("edChart",Object.entries(p.arrivals_by_hour||{}));
+ $("kVisits").textContent=num(p.visit_count);setStatus("emStatus","Calculated • "+r.data_quality,"ok");
+}
+function renderPatient(r){
+ const p=r.payload||{};
+ const items=[["Admissions",p.admission_count],["Transfers",p.transfer_count],["Discharges",p.discharge_count]];
+ $("pfMix").innerHTML=items.map((x,i)=>'<div class="splitmetric"><span>'+x[0]+'</span><strong>'+num(x[1])+'</strong></div>').join("")+
+ '<div class="splitmetric"><span>Distinct pseudonymous references</span><strong>'+num(p.distinct_patient_refs)+'</strong></div>'+
+ '<div class="splitmetric"><span>Mean minutes between events / patient</span><strong>'+num(p.mean_minutes_between_events_per_patient)+'</strong></div>';
+ chartBars("pfHours",Object.entries(p.events_by_hour||{}),"teal");
+ const loc=p.events_by_type_and_location||{};
+ const rows=Object.entries(loc).sort((a,b)=>b[1]-a[1]).slice(0,12);
+ $("pfLocations").innerHTML=rows.length?'<div class="tablewrap"><table><thead><tr><th>Event / location</th><th>Count</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+num(x[1])+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No location values supplied.</div>';
+ $("kEvents").textContent=num(p.event_count);setStatus("pfStatus","Calculated • "+r.data_quality,"ok");
+}
+function renderWorkforce(r){
+ const p=r.payload||{};
+ $("wfOverall").textContent=pct(p.overall_coverage_percent);$("wfRequired").textContent=num(p.required_staff_hours);
+ $("wfAssigned").textContent=num(p.assigned_staff_hours);$("wfUnder").textContent=num(p.understaffed_shift_count);
+ $("wfIntervals").textContent=num(p.understaffed_role_intervals);hbarRows("wfRoles",p.role_coverage,"coverage_percent","%");
+ $("kCoverage").textContent=pct(p.overall_coverage_percent);setStatus("wfStatus","Calculated • "+r.data_quality,"ok");
+}
+function forecastRows(values,lower,upper){
+ const max=Math.max(1,...values.map(Number));
+ return '<div class="bars">'+values.map((v,i)=>'<div class="barcol" title="Hour '+(i+1)+': '+num(v)+(lower?' | empirical band '+num(lower[i])+'–'+num(upper[i]):'')+'"><div class="barfill" style="height:'+Math.max(2,Number(v)/max*100)+'%"></div><div class="barlabel">'+(i%4===0?String(i+1):"")+'</div></div>').join("")+'</div><div class="legend"><span>Each bar = forecast for one hour</span><span>Scale is relative to the peak in this horizon</span><span>90% empirical error band in tooltip</span></div>';
+}
+function sumBand(forecasts,field){const arrays=Object.values(forecasts||{}).map(v=>v.prediction_interval&&v.prediction_interval[field]).filter(Array.isArray);return arrays.length?arrays[0].map((_,i)=>arrays.reduce((sum,a)=>sum+(Number(a[i])||0),0)):null;}
+function renderForecasts(pf,wf){
+ const p=pf.payload||{},w=wf.payload||{};
+ const pfVals=p.total_forecast_by_hour||[];
+ $("pfForecast").innerHTML=forecastRows(pfVals,sumBand(p.event_forecasts,"lower"),sumBand(p.event_forecasts,"upper"));
+ const pModels=p.event_forecasts||{};
+ $("pfModel").innerHTML=Object.entries(pModels).map(([k,v])=>'<span>'+esc(k)+': <b>'+esc(v.model)+'</b> · MAE '+num(v.validation.selected_model_mae)+'</span>').join("");
+ const wfVals=w.total_required_headcount_by_hour||[];
+ $("wfForecast").innerHTML=forecastRows(wfVals,sumBand(w.role_demand_forecasts,"lower"),sumBand(w.role_demand_forecasts,"upper"));
+ const wModels=w.role_demand_forecasts||{};
+ $("wfModel").innerHTML=Object.entries(wModels).map(([k,v])=>'<span>'+esc(k)+': <b>'+esc(v.model)+'</b> · MAE '+num(v.validation.selected_model_mae)+'</span>').join("");
+ $("kHorizon").textContent=(p.timestamps||[]).length+"h";
+ setStatus("fcStatus","Both forecasts calculated","ok");
+}
+function renderProvenance(){
+ const rows=[
+ ["Emergency flow",endpoints.emergency,results.emergency],
+ ["Patient flow",endpoints.patient,results.patient],
+ ["Workforce coverage",endpoints.workforce,results.workforce],
+ ["Patient flow forecast",endpoints.patientForecast,results.patientForecast],
+ ["Workforce demand forecast",endpoints.workforceForecast,results.workforceForecast]
+ ];
+ $("provenance").innerHTML=rows.map(x=>{
+ const r=x[2]||{},q=r.data_quality||"—";
+ return '<tr><td>'+x[0]+'</td><td><code>'+x[1]+'</code></td><td>'+ (r.result_type||"—")+'</td><td><span class="badge '+(q==="ok"?"":"warn")+'">'+q+'</span></td><td>'+ (r.data_as_of||"—")+'</td></tr>';
+ }).join("");
+ const all=rows.flatMap(x=>(x[2]&&x[2].limitations)||[]);
+ $("limitations").textContent=Array.from(new Set(all)).join(" ");
+ $("overallState").textContent=rows.every(x=>x[2])?"Synthetic demo data • all modules online":"Synthetic demo data • partial results";
+}
+async function loadAll(){
+ $("loadDemo").disabled=true;$("refresh").disabled=true;$("apiState").textContent="Loading modules";
+ const demo=makeDemo();results={};
+ const jobs=[
+ ["emergency",()=>post(endpoints.emergency,demo.emergency)],
+ ["patient",()=>post(endpoints.patient,demo.patient)],
+ ["workforce",()=>post(endpoints.workforce,demo.workforce)],
+ ["patientForecast",()=>post(endpoints.patientForecast,demo.patientForecast)],
+ ["workforceForecast",()=>post(endpoints.workforceForecast,demo.workforceForecast)]
+ ];
+ const settled=await Promise.allSettled(jobs.map(x=>x[1]()));
+ settled.forEach((s,i)=>{
+ const key=jobs[i][0];
+ if(s.status==="fulfilled"){results[key]=s.value;setStatus(key==="emergency"?"emStatus":key==="patient"?"pfStatus":key==="workforce"?"wfStatus":"fcStatus","API returned data","ok")}
+ else {setStatus(key==="emergency"?"emStatus":key==="patient"?"pfStatus":key==="workforce"?"wfStatus":"fcStatus","Error: "+s.reason.message,"err");}
+ });
+ if(results.emergency)renderEmergency(results.emergency);
+ if(results.patient)renderPatient(results.patient);
+ if(results.workforce)renderWorkforce(results.workforce);
+ if(results.patientForecast&&results.workforceForecast)renderForecasts(results.patientForecast,results.workforceForecast);
+ else {if(!results.patientForecast)$("pfForecast").innerHTML='<div class="empty">Patient forecast unavailable.</div>';if(!results.workforceForecast)$("wfForecast").innerHTML='<div class="empty">Workforce forecast unavailable.</div>';}
+ renderProvenance();
+ const successes=Object.keys(results).length;
+ $("apiState").textContent=successes+"/5 modules online";
+ $("lastRun").textContent="Last calculated: "+new Date().toLocaleString();
+ $("loadDemo").disabled=false;$("refresh").disabled=false;
+}
+async function loadWorkforceResearch(){
+ const state=$("wfResearchState"), target=$("wfResearchMetrics");
+ try{
+  const response=await fetch("/api/v1/workforce/research-metrics",{cache:"no-store"});
+  const data=await response.json();
+  if(!response.ok)throw Error(data.error||("HTTP "+response.status));
+  const items=[["Patient assignment","patient_assignment"],["NASA-TLX workload","nasa_tlx_workload"]];
+  target.innerHTML=items.map(([label,key])=>{
+   const m=(data.metrics||{})[key]||{};
+   return '<div class="card"><div class="cardtitle">'+label+'</div><div class="kpi-value">'+num(m.test_mae)+'</div><div class="cardhint">Held-out hospital MAE</div><div class="splitmetric"><span>RMSE</span><strong>'+num(m.test_rmse)+'</strong></div><div class="splitmetric"><span>R²</span><strong>'+num(m.test_r2)+'</strong></div><div class="splitmetric"><span>Mean baseline MAE</span><strong>'+num(m.mean_baseline_mae)+'</strong></div></div>';
+  }).join("");
+  const cv=data.repeated_group_validation;
+  const cvLabels=[["patient_assignment","Patient assignment"],["nasa_tlx_workload","NASA-TLX workload"]];
+  const cvText=cv?cvLabels.map(([key,label])=>{const x=cv.results[key].summary;return label+": MAE "+num(x.mae.mean)+" ± "+num(x.mae.std)+", R² "+num(x.r2.mean)+" ± "+num(x.r2.std)+" ("+cv.results[key].folds_completed+" held-out-hospital splits)";}).join(" · "):"Repeated grouped validation not available";
+  state.textContent=data.rows+" survey records · "+data.hospitals+" hospitals · "+data.split.train_hospitals+" train / "+data.split.test_hospitals+" held-out hospitals · "+cvText;
+  $("wfResearchNote").textContent=(data.interpretation||"Research baseline only.")+" "+(data.license_note||"");
+ }catch(error){state.textContent="Research model not available: "+error.message;target.innerHTML="";}
+}
+async function loadIcuResearch(){
+ const kpis=$("icuKpis");
+ try{
+  const response=await fetch("/api/v1/icu-capacity/research-metrics",{cache:"no-store"});
+  const data=await response.json();if(!response.ok)throw Error(data.error||("HTTP "+response.status));
+  const latest=data.latest_observed||{}, models=data.models||{};
+  const items=[["Occupied adult ICU beds",latest.occupied_adult_icu_beds],["Free adult ICU beds",latest.free_adult_icu_beds],["COVID ICU patients",latest.covid_icu_patients],["Reporting ICU units",latest.reporting_icu_units]];
+  kpis.innerHTML=items.map(([label,value])=>'<div class="card"><div class="kpi-accent"></div><div class="kpi-label">'+label+'</div><div class="kpi-value">'+num(value)+'</div><div class="kpi-foot">As of '+latest.date+'</div></div>').join("");
+  for(const [key,target] of [["occupied_adult_icu_beds","icuOccupied"],["free_adult_icu_beds","icuFree"]]){
+   const m=models[key]||{};
+   $(target).innerHTML='<div class="cardhint">Selected: '+m.strategy+' · MAE '+num(m.validation_mae)+' · RMSE '+num(m.validation_rmse)+'</div><table><thead><tr><th>Date</th><th>Forecast beds</th></tr></thead><tbody>'+(m.forecast_dates||[]).map((date,i)=>'<tr><td>'+date+'</td><td>'+num((m.forecast||[])[i])+'</td></tr>').join("")+'</tbody></table>';
+  }
+  $("icuNote").textContent="Training: "+data.training.daily_observations+" daily observations; "+data.training.rolling_origins+" expanding-window origins; 7-day horizon. "+(data.limitations||[]).join(" ");
+ }catch(error){kpis.innerHTML='<div class="card"><div class="empty">ICU research model unavailable: '+error.message+'</div></div>';}
+}
+async function checkApi(){
+ try{const r=await fetch("/health",{cache:"no-store"});const d=await r.json();$("apiState").textContent=r.ok?"API online":"API unavailable"}
+ catch(e){$("apiState").textContent="API unavailable"}
+}
+$("loadDemo").addEventListener("click",loadAll);$("refresh").addEventListener("click",loadAll);
+$("clock").textContent=new Date().toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active")}));
+async function nyRequest(path, body){
+ const response=await fetch(path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"});
+ const data=await response.json();if(!response.ok)throw Error(data.message||data.error);return data;
+}
+function nyTable(id,headers,rows){
+ const table=document.createElement("table");
+ for(const [index,values] of [headers,...rows].entries()){
+  const tr=table.insertRow();
+  for(const value of values){const cell=document.createElement(index===0?"th":"td");cell.textContent=value;tr.appendChild(cell);}
+ }
+ $(id).replaceChildren(table);
+}
+async function loadNY(){
+ try{
+  const report=await nyRequest("/api/v1/ny-beds/research-metrics");
+  const rows=[];
+  for(const [unit,models] of Object.entries(report.results))
+    for(const [lead,m] of Object.entries(models))rows.push([unit,lead,m.selected,num(m.test.mae),num(m.persistence.mae),m.test_rows]);
+  nyTable("nyMetrics",["Unit","Lead (days)","Selected model","MAE (beds)","Persistence MAE","Scored pairs"],rows);
+ }catch(e){$("nyMetrics").textContent="Metrics unavailable: "+e.message;}
+}
+$("nyForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("nyForecast").replaceChildren();$("nyStatus").textContent="Calculating…";
+ try{
+  const data=await nyRequest("/api/v1/ny-beds/historical-forecast",{facility:$("nyFacility").value,unit:$("nyUnit").value,as_of:$("nyDate").value});
+  $("nyStatus").textContent="As of "+data.as_of+": "+data.observed_occupied+" occupied / "+data.observed_staffed+" staffed beds";
+  nyTable("nyForecast",["Historical target date","Selected model","Forecast occupied beds"],data.forecasts.map(m=>[m.date,m.model,m.predicted===null?"Insufficient history":num(m.predicted)]));
+ }catch(e){$("nyStatus").textContent=e.message;}
+});
+loadNY();
+
+checkApi();loadWorkforceResearch();loadIcuResearch();
+</script></body></html>
